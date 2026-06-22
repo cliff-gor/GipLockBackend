@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GipLock.Api/GipLock.Api.csproj" />
+    <Project Path="src/GipLock.Application/GipLock.Application.csproj" />
+    <Project Path="src/GipLock.Infrastructure/GipLock.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/GipLock.Domain/">
+    <Project Path="src/GipLock.Domain/GipLock.Domain/GipLock.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GipLock.Api.IntegrationTests/GipLock.Api.IntegrationTests.csproj" />
+    <Project Path="tests/GipLock.Application.Tests/GipLock.Application.Tests.csproj" />
+  </Folder>
+</Solution>
