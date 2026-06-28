@@ -76,7 +76,8 @@ public class LocksController : ControllerBase
     [HttpGet("{id}/logs")]
     public async Task<ActionResult<IEnumerable<AccessLogDto>>> GetLogs(Guid id, CancellationToken cancellationToken, [FromQuery] int skip = 0, [FromQuery] int take = 50)
     {
-        return Ok(new List<AccessLogDto>());
+        var logs = await _deviceService.GetAccessLogsAsync(id, skip, take, cancellationToken);
+        return Ok(logs);
     }
 
     private Guid GetUserId()

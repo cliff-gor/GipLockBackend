@@ -93,4 +93,21 @@ public class DeviceManagementService
         var cacheKey = $"device_wake_{deviceId}";
         _cache.Set(cacheKey, DateTime.UtcNow, TimeSpan.FromSeconds(DeviceWakeWindowSeconds));
     }
+
+    public async Task<IEnumerable<AccessLogDto>> GetAccessLogsAsync(Guid deviceId, int skip, int take, CancellationToken cancellationToken)
+    {
+        var logs = await _accessLogRepository.GetByDeviceIdAsync(deviceId, skip, take, cancellationToken);
+
+        return logs.Select(log => new AccessLogDto(
+            log.Id,
+            log.DeviceId,
+            log.Device.Name,
+            log.UserId,
+            log.User?.Email,
+            log.Timestamp,
+            log.TriggerType.ToString(),
+            log.Success,
+            log.Details
+        ));
+    }
 }
