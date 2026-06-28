@@ -1,6 +1,7 @@
 # GipLock Backend
 
 A secure smart lock management system built with ASP.NET Core 10 and Clean Architecture, integrating with Tuya IoT devices.
+The project was an inspiration of an android project i built in 2025 connecting to Tuya SDK and Kotlin [Giplock Android Client](https://github.com/cliff-gor/GipLock)
 
 ## Features
 
@@ -18,6 +19,10 @@ A secure smart lock management system built with ASP.NET Core 10 and Clean Archi
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - PostgreSQL 14+
 - Tuya IoT Developer Account
+
+### Android Client 
+- [Giplock Android Client](https://github.com/cliff-gor/GipLock)
+
 
 ### Installation
 
@@ -156,7 +161,7 @@ The project follows **Clean Architecture** principles with four distinct layers:
 - **Infrastructure** (`GipLock.Infrastructure`): External integrations (database, Tuya API, JWT)
 - **API** (`GipLock.Api`): HTTP controllers and middleware
 
-See [CLAUDE.md](CLAUDE.md) for detailed architecture documentation.
+See [SETUP.md](SETUP.md) for detailed architecture documentation.
 
 ## Development
 
