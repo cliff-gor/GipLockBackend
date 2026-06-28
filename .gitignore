@@ -411,3 +411,4 @@ appsettings.local.json
 *.sqlite
 *.sqlite3
 .DS_Store
+.claude/
