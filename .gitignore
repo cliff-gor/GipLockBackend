@@ -410,3 +410,4 @@ appsettings.local.json
 *.db-wal
 *.sqlite
 *.sqlite3
+.DS_Store
