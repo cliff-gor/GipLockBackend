@@ -1,4 +1,7 @@
 using System.Text;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using GipLock.Api.Middleware;
 using GipLock.Application.Services;
 using GipLock.Domain.Interfaces;
 using GipLock.Infrastructure.Persistence;
@@ -12,6 +15,10 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -72,6 +79,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.UseCors("AllowMobileApp");
 app.UseAuthentication();
